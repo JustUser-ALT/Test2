@@ -590,7 +590,7 @@ local function GetPrivacyName()
         return EnsureSpoofName()
     end
     if Globals.HideUsername then
-        return "████████"
+        return "ââââââââ"
     end
     return nil
 end
@@ -2730,7 +2730,7 @@ local function HandlePostMatch()
     local BonusString = ""
     if #match.Others > 0 then
         for _, res in ipairs(match.Others) do
-            BonusString = BonusString .. "🎁 **" .. res.Amount .. " " .. res.Name .. "**\n"
+            BonusString = BonusString .. "ð **" .. res.Amount .. " " .. res.Name .. "**\n"
         end
     else
         BonusString = "_No bonus rewards found._"
@@ -2739,10 +2739,10 @@ local function HandlePostMatch()
     local PostData = {
         username = "TDS AutoStrat",
         embeds = {{
-            title = (match.Status == "WIN" and "🏆 TRIUMPH" or "💀 DEFEAT"),
+            title = (match.Status == "WIN" and "ð TRIUMPH" or "ð DEFEAT"),
             color = (match.Status == "WIN" and 0x2ecc71 or 0xe74c3c),
             description =
-                "### 📋 Match Overview\n" ..
+                "### ð Match Overview\n" ..
                 "> **Status:** `" .. match.Status .. "`\n" ..
                 "> **Time:** `" .. match.Time .. "`\n" ..
                 "> **Current Level:** `" .. match.Level .. "`\n" ..
@@ -2750,7 +2750,7 @@ local function HandlePostMatch()
 
             fields = {
                 {
-                    name = "✄1�7 Rewards",
+                    name = "â1¤7 Rewards",
                     value = "```ansi\n" ..
                             "[2;33mCoins:[0m +" .. match.Coins .. "\n" ..
                             "[2;34mGems: [0m +" .. match.Gems .. "\n" ..
@@ -2758,17 +2758,17 @@ local function HandlePostMatch()
                     inline = false
                 },
                 {
-                    name = "🎁 Bonus Items",
+                    name = "ð Bonus Items",
                     value = BonusString,
                     inline = true
                 },
                 {
-                    name = "📊 Session Totals",
+                    name = "ð Session Totals",
                     value = "```py\n# Total Amount\nCoins: " .. CurrentTotalCoins .. "\nGems:  " .. CurrentTotalGems .. "```",
                     inline = true
                 }
             },
-            footer = { text = "Logged for " .. LocalPlayer.Name .. "  1�7 TDS AutoStrat" },
+            footer = { text = "Logged for " .. LocalPlayer.Name .. " â1¤7 TDS AutoStrat" },
             timestamp = DateTime.now():ToIsoDate()
         }}
     }
